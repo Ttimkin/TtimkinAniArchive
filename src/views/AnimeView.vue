@@ -112,6 +112,11 @@ function onCopyFromPicker(url) {
             Скопировать ссылку
           </BaseButton>
         </div>
+
+        <!-- Блок с гифкой и затемнением по краям -->
+        <div class="detail__gif">
+          <img src="/images/saitamaGif.gif" alt="" aria-hidden="true" loading="lazy" />
+        </div>
       </aside>
 
       <section class="detail__main">
@@ -300,6 +305,41 @@ function onCopyFromPicker(url) {
   color: var(--color-primary-hover);
   text-decoration: underline;
 }
+
+/* Блок с гифкой */
+.detail__gif {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #000;
+  border: 1px solid rgba(0, 0, 0, 0.65);
+  box-shadow: 0 14px 34px rgba(39, 42, 52, 0.5);
+  isolation: isolate;
+}
+.detail__gif img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Виньетка + внутренняя тень */
+.detail__gif::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0) 38%,
+    rgba(30, 35, 51, 0.32) 68%,
+    rgba(30, 35, 51, 0.72) 100%
+  );
+  box-shadow: inset 0 0 46px 16px rgba(0, 0, 0, 0.78);
+}
+
 .detail__main {
   display: flex;
   flex-direction: column;
@@ -479,6 +519,11 @@ h1 {
   }
   .verdict {
     padding: 16px;
+  }
+  .detail__gif {
+    max-width: 300px;
+    margin: 0 auto;
+    border-radius: 18px;
   }
 }
 </style>
