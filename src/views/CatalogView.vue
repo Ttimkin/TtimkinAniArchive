@@ -43,7 +43,7 @@ const yearLabel = computed(() => {
   const p = yearPresets.find((o) => o.value === year.value)
   return p ? p.label : 'Год'
 })
-const ratingLabel = computed(() => (myRating.value ? `${myRating.value}/10` : 'Моя оценка'))
+const ratingLabel = computed(() => (myRating.value ? `${myRating.value}/10` : 'Оценка '))
 const genreLabel = computed(() => (genresApplied.value.length ? `Жанр · ${genresApplied.value.length}` : 'Жанр'))
 
 const items = computed(() => {

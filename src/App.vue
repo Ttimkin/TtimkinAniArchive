@@ -7,12 +7,12 @@ import BaseToast from './components/BaseToast.vue'
 
 <template>
   <div class="app">
-    <AppHeader />
+    <AppHeader/>
     <main class="app__main">
-      <RouterView />
+      <RouterView/>
     </main>
-    <AppFooter />
-    <BaseToast />
+    <AppFooter/>
+    <BaseToast/>
   </div>
 </template>
 

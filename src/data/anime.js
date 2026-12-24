@@ -1,8 +1,5 @@
-/* ------------------------------------------------------------------ */
-/*  Хелперы                                                            */
-/* ------------------------------------------------------------------ */
+  // Хелперы
 
-// Оценки от 1 до 10 (используются в фильтре «Моя оценка»)
 export const ratingLabels = {
   10: 'Шедевр',
   9: 'Отлично',
@@ -16,14 +13,12 @@ export const ratingLabels = {
   1: 'Кошмар'
 }
 
-// Вердикты из CSV: 8–9 → «Хорошая анимка», 5–6 → «НОРМ анимка», 1–3 → «Фигня анимка»
 function verdictByRating(rating) {
   if (rating >= 8) return 'Хорошая анимка'
   if (rating >= 5) return 'НОРМ анимка'
   return 'Фигня анимка'
 }
 
-// Метка ссылки = домен без www (animeonline.cc, jut.su, old.yummyani.me …)
 function link(url) {
   const host = new URL(url).hostname.replace(/^www\./, '')
   return { label: host, url }
@@ -33,7 +28,6 @@ function season(title, meta, id) {
   return { title, meta, poster: `/images/posters/${id}.jpg` }
 }
 
-// Собирает объект в точной схеме slime-4
 function make(o) {
   const poster = `/images/posters/${o.id}.jpg`
   return {
@@ -41,7 +35,6 @@ function make(o) {
     title: o.title,
     year: o.year,
     rating: o.rating,
-    badge: o.rating >= 9 ? 'Любимое' : '',
     genres: o.genres,
     poster,
     details: {
@@ -372,17 +365,17 @@ export const animeList = [
   }),
   make({
     id: 'roomination',
-    title: 'Румина́ция',
+    title: 'Класс убийц',
     year: 2023,
     rating: 8,
     genres: ['Комедия', 'Повседневность'],
-    orig: 'Roomination',
+    orig: 'Ansatsu Kyoushitsu',
     eps: '—',
     desc: [
       'Аниме с акцентом на повседневность и комедийные ситуации. Название нужно сверить с официальным.',
       'Подробное описание сюжета нужно сверить на странице источника по ссылке ниже.'
     ],
-    links: ['https://jut.su/roomination/']
+    links: ['https://jut.su/roomination/', 'https://old.yummyani.me/catalog/item/klass-ubijc-tv-1-2026-12-22']
   }),
   make({
     id: 'gotoubun-no-hanayome',
@@ -1116,7 +1109,7 @@ export const animeList = [
 
   /* Существующая запись из прошлой версии — не меняется */
   {
-    id: 'slime-4',
+    id: 'slime',
     title: 'О моём перерождении в слизь',
     year: 2018,
     rating: 9,
