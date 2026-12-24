@@ -1,4 +1,4 @@
-  // Хелперы
+// Хелперы
 
 export const ratingLabels = {
   10: 'Шедевр',
@@ -24,8 +24,8 @@ function link(url) {
   return { label: host, url }
 }
 
-function season(title, meta, id) {
-  return { title, meta, poster: `/images/posters/${id}.jpg` }
+function season(id, title, meta) {
+  return { id, title, meta, poster: `/images/posters/${id}.jpg` }
 }
 
 function make(o) {
@@ -37,6 +37,7 @@ function make(o) {
     rating: o.rating,
     genres: o.genres,
     poster,
+    allSeasons: o.allSeasons || o.seasons || [],
     details: {
       fullTitle: o.fullTitle || o.title,
       originalTitle: o.orig,
@@ -184,10 +185,54 @@ export const animeList = [
       'Вместе с киборгом Дженосом он вступает в Ассоциацию героев и сталкивается с монстрами. Сюжет пародирует классические супергеройские истории.'
     ],
     links: ['https://jut.su/onepunchman/'],
+    allSeasons: [
+      season('one-punch-man', 'Ванпанчмен', '2015 · ТВ Сериал'),
+      season('one-punch-man-2', 'Ванпанчмен 2', '2019 · ТВ Сериал'),
+      season('one-punch-man-3', 'Ванпанчмен 3', '2025 · ТВ Сериал')
+    ],
     seasons: [
-      season('Ванпанчмен', '2015 · ТВ Сериал', 'one-punch-man'),
-      season('Ванпанчмен 2', '2019 · ТВ Сериал', 'one-punch-man'),
-      season('Ванпанчмен 3', '2025 · ТВ Сериал', 'one-punch-man')
+      season('one-punch-man-2', 'Ванпанчмен 2', '2019 · ТВ Сериал'),
+      season('one-punch-man-3', 'Ванпанчмен 3', '2025 · ТВ Сериал')
+    ]
+  }),
+    make({
+    id: 'one-punch-man-2',
+    title: 'Ванпанчмен 2',
+    year: 2019,
+    rating: 9,
+    genres: ['Экшен', 'Комедия', 'Фантастика', 'Супергерои'],
+    orig: 'One Punch Man 2nd Season',
+    studio: 'J.C.Staff',
+    eps: '12 серий',
+    desc: [
+      'Сайтама продолжает искать достойного противника, а Ассоциация героев сталкивается с новыми угрозами. В центре событий — турнир боевых искусств и нападение монстров.',
+      'Герои и злодеи раскрывают новые способности, а человечество узнаёт, что настоящие угрозы только начинаются.'
+    ],
+    links: ['https://jut.su/onepunchman/'],
+    allSeasons: [
+      season('one-punch-man', 'Ванпанчмен', '2015 · ТВ Сериал'),
+      season('one-punch-man-2', 'Ванпанчмен 2', '2019 · ТВ Сериал'),
+      season('one-punch-man-3', 'Ванпанчмен 3', '2025 · ТВ Сериал')
+    ]
+  }),
+  make({
+    id: 'one-punch-man-3',
+    title: 'Ванпанчмен 3',
+    year: 2025,
+    rating: 9,
+    genres: ['Экшен', 'Комедия', 'Фантастика', 'Супергерои'],
+    orig: 'One Punch Man 3rd Season',
+    studio: 'J.C.Staff',
+    eps: '12 серий',
+    desc: [
+      'Третий сезон продолжает историю Сайтамы и его окружения. Ассоциация героев сталкивается с новыми врагами и внутренними конфликтами.',
+      'Сайтама по-прежнему ищет достойного противника, а мир узнаёт о новых угрозах.'
+    ],
+    links: ['https://jut.su/onepunchman/'],
+    allSeasons: [
+      season('one-punch-man', 'Ванпанчмен', '2015 · ТВ Сериал'),
+      season('one-punch-man-2', 'Ванпанчмен 2', '2019 · ТВ Сериал'),
+      season('one-punch-man-3', 'Ванпанчмен 3', '2025 · ТВ Сериал')
     ]
   }),
   make({
@@ -219,9 +264,34 @@ export const animeList = [
       'Он создаёт организацию «Тень», чтобы бороться с вымышленным тайным культом, но на самом деле тот оказывается реальным. Его выдумки превращаются в настоящий заговор.'
     ],
     links: ['https://jut.su/kage-no-jitsuryokusha/'],
+    allSeasons: [
+      season('shadow-garden', 'Восхождение в тени', '2022 · ТВ Сериал'),
+      season('shadow-garden-2', 'Восхождение в тени 2', '2023 · ТВ Сериал')
+    ],
     seasons: [
-      season('Восхождение в тени', '2022 · ТВ Сериал', 'shadow-garden'),
-      season('Восхождение в тени 2', '2023 · ТВ Сериал', 'shadow-garden')
+      season('shadow-garden-2', 'Восхождение в тени 2', '2023 · ТВ Сериал')
+    ]
+  }),
+  make({
+    id: 'shadow-garden-2',
+    title: 'Восхождение в тени 2',
+    year: 2023,
+    rating: 9,
+    genres: ['Экшен', 'Фэнтези', 'Комедия', 'Исекай'],
+    orig: 'Kage no Jitsuryokusha ni Naritakute! 2nd Season',
+    studio: 'Nexus',
+    eps: '12 серий',
+    desc: [
+      'После происшествия на фестивале Бусин Сид Кагэно пытается отдохнуть, но его сестра Клэр втягивает его в охоту на Кровавую Королеву в «Беззаконном городе».',
+      'Тем временем трое правителей «Беззаконного» также вмешиваются в ситуацию, а луна обращается алым цветом.'
+    ],
+    links: ['https://jut.su/kage-no-jitsuryokusha/'],
+    allSeasons: [
+      season('shadow-garden', 'Восхождение в тени', '2022 · ТВ Сериал'),
+      season('shadow-garden-2', 'Восхождение в тени 2', '2023 · ТВ Сериал')
+    ],
+    seasons: [
+      season('shadow-garden', 'Восхождение в тени', '2022 · ТВ Сериал')
     ]
   }),
   make({
@@ -238,10 +308,62 @@ export const animeList = [
       'Ученикам приходится соревноваться между классами, решать интриги и бороться за поддержку одноклассников. Психологические игры идут постоянно.'
     ],
     links: ['https://jut.su/shugi-no-kyoushitsu/'],
+    allSeasons: [
+      season('classroom-of-the-elite', 'Добро пожаловать в класс превосходства', '2017 · ТВ Сериал'),
+      season('classroom-of-the-elite-2', 'Добро пожаловать в класс превосходства 2', '2022 · ТВ Сериал'),
+      season('classroom-of-the-elite-3', 'Добро пожаловать в класс превосходства 3', '2024 · ТВ Сериал')
+    ],
     seasons: [
-      season('Добро пожаловать в класс превосходства', '2017 · ТВ Сериал', 'classroom-of-the-elite'),
-      season('Добро пожаловать в класс превосходства 2', '2022 · ТВ Сериал', 'classroom-of-the-elite'),
-      season('Добро пожаловать в класс превосходства 3', '2024 · ТВ Сериал', 'classroom-of-the-elite')
+      season('classroom-of-the-elite-2', 'Добро пожаловать в класс превосходства 2', '2022 · ТВ Сериал'),
+      season('classroom-of-the-elite-3', 'Добро пожаловать в класс превосходства 3', '2024 · ТВ Сериал')
+    ]
+  }),
+  make({
+    id: 'classroom-of-the-elite-2',
+    title: 'Добро пожаловать в класс превосходства 2',
+    year: 2022,
+    rating: 8,
+    genres: ['Драма', 'Психология', 'Школа'],
+    orig: 'Youkoso Jitsuryoku Shijou Shugi no Kyoushitsu e 2nd Season',
+    studio: 'Lerche',
+    eps: '13 серий',
+    desc: [
+      'Второй сезон продолжает историю Киётаки Аянокодзи и его одноклассников. Класс D сталкивается с новыми испытаниями и более сложными психологическими играми.',
+      'Отношения между учениками становятся всё напряжённее, а прошлое Киётаки начинает напоминать о себе.'
+    ],
+    links: ['https://jut.su/shugi-no-kyoushitsu/'],
+    allSeasons: [
+      season('classroom-of-the-elite', 'Добро пожаловать в класс превосходства', '2017 · ТВ Сериал'),
+      season('classroom-of-the-elite-2', 'Добро пожаловать в класс превосходства 2', '2022 · ТВ Сериал'),
+      season('classroom-of-the-elite-3', 'Добро пожаловать в класс превосходства 3', '2024 · ТВ Сериал')
+    ],
+    seasons: [
+      season('classroom-of-the-elite', 'Добро пожаловать в класс превосходства', '2017 · ТВ Сериал'),
+      season('classroom-of-the-elite-3', 'Добро пожаловать в класс превосходства 3', '2024 · ТВ Сериал')
+    ]
+  }),
+  make({
+    id: 'classroom-of-the-elite-3',
+    title: 'Добро пожаловать в класс превосходства 3',
+    year: 2024,
+    rating: 8,
+    genres: ['Драма', 'Психология', 'Школа'],
+    orig: 'Youkoso Jitsuryoku Shijou Shugi no Kyoushitsu e 3rd Season',
+    studio: 'Lerche',
+    eps: '13 серий',
+    desc: [
+      'Третий сезон продолжает противостояние классов. Киётака Аянокодзи продолжает скрывать свои истинные способности, а класс D борется за выживание в жестокой системе школы.',
+      'Новые экзамены и интриги ставят героев перед сложным выбором.'
+    ],
+    links: ['https://jut.su/shugi-no-kyoushitsu/'],
+    allSeasons: [
+      season('classroom-of-the-elite', 'Добро пожаловать в класс превосходства', '2017 · ТВ Сериал'),
+      season('classroom-of-the-elite-2', 'Добро пожаловать в класс превосходства 2', '2022 · ТВ Сериал'),
+      season('classroom-of-the-elite-3', 'Добро пожаловать в класс превосходства 3', '2024 · ТВ Сериал')
+    ],
+    seasons: [
+      season('classroom-of-the-elite', 'Добро пожаловать в класс превосходства', '2017 · ТВ Сериал'),
+      season('classroom-of-the-elite-2', 'Добро пожаловать в класс превосходства 2', '2022 · ТВ Сериал')
     ]
   }),
   make({
@@ -329,10 +451,62 @@ export const animeList = [
       'Её проводником становится Мелиодас, капитан отряда, под видом хозяина таверны. Вместе они собирают старых товарищей и готовятся к войне.'
     ],
     links: ['https://jut.su/nanaatsu-no-taizai/'],
+    allSeasons: [
+      season('seven-deadly-sins', 'Семь смертных грехов', '2014 · ТВ Сериал'),
+      season('seven-deadly-sins-2', 'Семь смертных грехов: Возрождение', '2018 · ТВ Сериал'),
+      season('seven-deadly-sins-3', 'Семь смертных грехов: Гнев богов', '2019 · ТВ Сериал')
+    ],
     seasons: [
-      season('Семь смертных грехов', '2014 · ТВ Сериал', 'seven-deadly-sins'),
-      season('Семь смертных грехов: Возрождение', '2018 · ТВ Сериал', 'seven-deadly-sins'),
-      season('Семь смертных грехов: Гнев богов', '2019 · ТВ Сериал', 'seven-deadly-sins')
+      season('seven-deadly-sins-2', 'Семь смертных грехов: Возрождение', '2018 · ТВ Сериал'),
+      season('seven-deadly-sins-3', 'Семь смертных грехов: Гнев богов', '2019 · ТВ Сериал')
+    ]
+  }),
+  make({
+    id: 'seven-deadly-sins-2',
+    title: 'Семь смертных грехов: Возрождение',
+    year: 2018,
+    rating: 8,
+    genres: ['Экшен', 'Фэнтези', 'Приключения'],
+    orig: 'Nanatsu no Taizai: Imashime no Fukkatsu',
+    studio: 'A-1 Pictures',
+    eps: '24 серии',
+    desc: [
+      'Второй сезон продолжает историю Мелиодаса и его отряда. Святые рыцари становятся всё сильнее, а древние силы пробуждаются.',
+      'Героям предстоит столкнуться с новыми врагами и раскрыть тайны прошлого.'
+    ],
+    links: ['https://jut.su/nanaatsu-no-taizai/'],
+    allSeasons: [
+      season('seven-deadly-sins', 'Семь смертных грехов', '2014 · ТВ Сериал'),
+      season('seven-deadly-sins-2', 'Семь смертных грехов: Возрождение', '2018 · ТВ Сериал'),
+      season('seven-deadly-sins-3', 'Семь смертных грехов: Гнев богов', '2019 · ТВ Сериал')
+    ],
+    seasons: [
+      season('seven-deadly-sins', 'Семь смертных грехов', '2014 · ТВ Сериал'),
+      season('seven-deadly-sins-3', 'Семь смертных грехов: Гнев богов', '2019 · ТВ Сериал')
+    ]
+  }),
+  make({
+    id: 'seven-deadly-sins-3',
+    title: 'Семь смертных грехов: Гнев богов',
+    year: 2019,
+    rating: 8,
+    genres: ['Экшен', 'Фэнтези', 'Приключения'],
+    orig: 'Nanatsu no Taizai: Kamigami no Gekirin',
+    studio: 'A-1 Pictures',
+    eps: '24 серии',
+    desc: [
+      'Третий сезон продолжает эпическую историю. Отряд «Семь смертных грехов» сталкивается с богами и демонами, а Мелиодас узнаёт всё больше о своей истинной природе.',
+      'Битва за Британию становится всё более масштабной.'
+    ],
+    links: ['https://jut.su/nanaatsu-no-taizai/'],
+    allSeasons: [
+      season('seven-deadly-sins', 'Семь смертных грехов', '2014 · ТВ Сериал'),
+      season('seven-deadly-sins-2', 'Семь смертных грехов: Возрождение', '2018 · ТВ Сериал'),
+      season('seven-deadly-sins-3', 'Семь смертных грехов: Гнев богов', '2019 · ТВ Сериал')
+    ],
+    seasons: [
+      season('seven-deadly-sins', 'Семь смертных грехов', '2014 · ТВ Сериал'),
+      season('seven-deadly-sins-2', 'Семь смертных грехов: Возрождение', '2018 · ТВ Сериал')
     ]
   }),
   make({
@@ -391,9 +565,34 @@ export const animeList = [
       'Постепенно Фуутаро находит подход к каждой сестре, и история о занятиях превращается в романтическую комедию.'
     ],
     links: ['https://jut.su/gotoubun-no-hanayome/'],
+    allSeasons: [
+      season('gotoubun-no-hanayome', 'Невеста на пятерых', '2019 · ТВ Сериал'),
+      season('gotoubun-no-hanayome-2', 'Невеста на пятерых 2', '2021 · ТВ Сериал')
+    ],
     seasons: [
-      season('Невеста на пятерых', '2019 · ТВ Сериал', 'gotoubun-no-hanayome'),
-      season('Невеста на пятерых 2', '2021 · ТВ Сериал', 'gotoubun-no-hanayome')
+      season('gotoubun-no-hanayome-2', 'Невеста на пятерых 2', '2021 · ТВ Сериал')
+    ]
+  }),
+  make({
+    id: 'gotoubun-no-hanayome-2',
+    title: 'Невеста на пятерых 2',
+    year: 2021,
+    rating: 8,
+    genres: ['Комедия', 'Романтика', 'Гарем', 'Школа'],
+    orig: 'Gotoubun no Hanayome ∬',
+    studio: 'Tezuka Productions',
+    eps: '12 серий',
+    desc: [
+      'Второй сезон продолжает историю Фуутаро и сестёр Накано. Отношения между ними становятся всё более запутанными, а чувства — более явными.',
+      'Фуутаро продолжает помогать сёстрам с учёбой и постепенно узнаёт их ближе.'
+    ],
+    links: ['https://jut.su/gotoubun-no-hanayome/'],
+    allSeasons: [
+      season('gotoubun-no-hanayome', 'Невеста на пятерых', '2019 · ТВ Сериал'),
+      season('gotoubun-no-hanayome-2', 'Невеста на пятерых 2', '2021 · ТВ Сериал')
+    ],
+    seasons: [
+      season('gotoubun-no-hanayome', 'Невеста на пятерых', '2019 · ТВ Сериал')
     ]
   }),
   make({
@@ -495,9 +694,34 @@ export const animeList = [
       'Он начинает тренироваться в одиночку и постепенно становится сильнейшим охотником, а перед ним открываются тайны подземелий.'
     ],
     links: ['https://animego.me/anime/podnyatie-urovnya-v-odinochku-s1-2477'],
+    allSeasons: [
+      season('solo-leveling', 'Поднятие уровня в одиночку', '2024 · ТВ Сериал'),
+      season('solo-leveling-2', 'Поднятие уровня в одиночку 2: Восстань из тени', '2025 · ТВ Сериал')
+    ],
     seasons: [
-      season('Поднятие уровня в одиночку', '2024 · ТВ Сериал', 'solo-leveling'),
-      season('Поднятие уровня в одиночку: Восстань из тени', '2025 · ТВ Сериал', 'solo-leveling')
+      season('solo-leveling-2', 'Поднятие уровня в одиночку 2: Восстань из тени', '2025 · ТВ Сериал')
+    ]
+  }),
+  make({
+    id: 'solo-leveling-2',
+    title: 'Поднятие уровня в одиночку 2: Восстань из тени',
+    year: 2025,
+    rating: 8,
+    genres: ['Экшен', 'Фэнтези', 'Приключения'],
+    orig: 'Ore dake Level Up na Ken Season 2: Arise from the Shadow',
+    studio: 'A-1 Pictures',
+    eps: '13 серий',
+    desc: [
+      'Второй сезон продолжает историю Сон Джин-У. После обретения силы некроманта он становится сильнее, но сталкивается с новыми угрозами.',
+      'Он продолжает тренироваться в одиночку и раскрывает тайны подземелий, постепенно приближаясь к истине о своём происхождении.'
+    ],
+    links: ['https://animego.me/anime/podnyatie-urovnya-v-odinochku-s1-2477'],
+    allSeasons: [
+      season('solo-leveling', 'Поднятие уровня в одиночку', '2024 · ТВ Сериал'),
+      season('solo-leveling-2', 'Поднятие уровня в одиночку 2: Восстань из тени', '2025 · ТВ Сериал')
+    ],
+    seasons: [
+      season('solo-leveling', 'Поднятие уровня в одиночку', '2024 · ТВ Сериал')
     ]
   }),
   make({
@@ -514,9 +738,34 @@ export const animeList = [
       'Так начинается их дружба: Горо учится общаться с людьми, а Мэрин открывает для себя мир косплея.'
     ],
     links: ['https://animego.me/anime/eta-farforovaya-kukla-vlyubilas-1937'],
+    allSeasons: [
+      season('sono-bisque-doll', 'Эта фарфоровая кукла влюбилась', '2022 · ТВ Сериал'),
+      season('sono-bisque-doll-2', 'Эта фарфоровая кукла влюбилась 2', '2025 · ТВ Сериал')
+    ],
     seasons: [
-      season('Эта фарфоровая кукла влюбилась', '2022 · ТВ Сериал', 'sono-bisque-doll'),
-      season('Эта фарфоровая кукла влюбилась 2', '2025 · ТВ Сериал', 'sono-bisque-doll')
+      season('sono-bisque-doll-2', 'Эта фарфоровая кукла влюбилась 2', '2025 · ТВ Сериал')
+    ]
+  }),
+  make({
+    id: 'sono-bisque-doll-2',
+    title: 'Эта фарфоровая кукла влюбилась 2',
+    year: 2025,
+    rating: 8,
+    genres: ['Романтика', 'Комедия', 'Школа'],
+    orig: 'Sono Bisque Doll wa Koi wo Suru Season 2',
+    studio: 'CloverWorks',
+    eps: '12 серий',
+    desc: [
+      'Второй сезон продолжает историю Горо и Мэрин. Их отношения становятся ближе, а увлечение косплеем открывает новые возможности.',
+      'Герои продолжают расти как личности и лучше узнавать друг друга.'
+    ],
+    links: ['https://animego.me/anime/eta-farforovaya-kukla-vlyubilas-1937'],
+    allSeasons: [
+      season('sono-bisque-doll', 'Эта фарфоровая кукла влюбилась', '2022 · ТВ Сериал'),
+      season('sono-bisque-doll-2', 'Эта фарфоровая кукла влюбилась 2', '2025 · ТВ Сериал')
+    ],
+    seasons: [
+      season('sono-bisque-doll', 'Эта фарфоровая кукла влюбилась', '2022 · ТВ Сериал')
     ]
   }),
   make({
@@ -630,9 +879,33 @@ export const animeList = [
       'Вместе с ними он пытается вернуть кафе былую славу, а между героями возникают тёплые отношения.'
     ],
     links: ['https://animego.me/anime/terrasa-kafe-bogin-2298'],
+    allSeasons: [
+      season('megami-cafe-terrace', 'Кафе на террасе богинь', '2023 · ТВ Сериал'),
+      season('megami-cafe-terrace-2', 'Кафе на террасе богинь 2', '2024 · ТВ Сериал')
+    ],
     seasons: [
-      season('Кафе на террасе богинь', '2023 · ТВ Сериал', 'megami-cafe-terrace'),
-      season('Кафе на террасе богинь 2', '2024 · ТВ Сериал', 'megami-cafe-terrace')
+      season('megami-cafe-terrace-2', 'Кафе на террасе богинь 2', '2024 · ТВ Сериал')
+    ]
+  }),
+  make({
+    id: 'megami-cafe-terrace-2',
+    title: 'Кафе на террасе богинь 2',
+    year: 2024,
+    rating: 6,
+    genres: ['Комедия', 'Романтика', 'Этти', 'Гарем'],
+    orig: 'Megami no Café Terrace Season 2',
+    eps: '12 серий',
+    desc: [
+      'Второй сезон продолжает историю Хаясэ и девушек из кафе. Отношения между ними становятся всё более запутанными, а кафе сталкивается с новыми challenges.',
+      'Герои продолжают работать вместе и лучше узнавать друг друга.'
+    ],
+    links: ['https://animego.me/anime/terrasa-kafe-bogin-2298'],
+    allSeasons: [
+      season('megami-cafe-terrace', 'Кафе на террасе богинь', '2023 · ТВ Сериал'),
+      season('megami-cafe-terrace-2', 'Кафе на террасе богинь 2', '2024 · ТВ Сериал')
+    ],
+    seasons: [
+      season('megami-cafe-terrace', 'Кафе на террасе богинь', '2023 · ТВ Сериал')
     ]
   }),
   make({
@@ -678,10 +951,62 @@ export const animeList = [
       'Герои вынуждены притворяться парой перед близкими, а их отношения усложняются новыми знакомыми и ложью.'
     ],
     links: ['https://animego.me/anime/devushka-na-chas-1579'],
+    allSeasons: [
+      season('kanojo-okarishimasu', 'Девушка на час', '2020 · ТВ Сериал'),
+      season('kanojo-okarishimasu-2', 'Девушка на час 2', '2022 · ТВ Сериал'),
+      season('kanojo-okarishimasu-3', 'Девушка на час 3', '2023 · ТВ Сериал')
+    ],
     seasons: [
-      season('Девушка на час', '2020 · ТВ Сериал', 'kanojo-okarishimasu'),
-      season('Девушка на час 2', '2022 · ТВ Сериал', 'kanojo-okarishimasu'),
-      season('Девушка на час 3', '2023 · ТВ Сериал', 'kanojo-okarishimasu')
+      season('kanojo-okarishimasu-2', 'Девушка на час 2', '2022 · ТВ Сериал'),
+      season('kanojo-okarishimasu-3', 'Девушка на час 3', '2023 · ТВ Сериал')
+    ]
+  }),
+  make({
+    id: 'kanojo-okarishimasu-2',
+    title: 'Девушка на час 2',
+    year: 2022,
+    rating: 6,
+    genres: ['Комедия', 'Романтика'],
+    orig: 'Kanojo, Okarishimasu 2nd Season',
+    studio: 'TMS Entertainment',
+    eps: '12 серий',
+    desc: [
+      'Второй сезон продолжает историю Кадзуи и Тидзуру. Их отношения становятся ещё более запутанными, а ложь — всё более сложной.',
+      'Новые персонажи и события заставляют героев пересмотреть свои чувства.'
+    ],
+    links: ['https://animego.me/anime/devushka-na-chas-1579'],
+    allSeasons: [
+      season('kanojo-okarishimasu', 'Девушка на час', '2020 · ТВ Сериал'),
+      season('kanojo-okarishimasu-2', 'Девушка на час 2', '2022 · ТВ Сериал'),
+      season('kanojo-okarishimasu-3', 'Девушка на час 3', '2023 · ТВ Сериал')
+    ],
+    seasons: [
+      season('kanojo-okarishimasu', 'Девушка на час', '2020 · ТВ Сериал'),
+      season('kanojo-okarishimasu-3', 'Девушка на час 3', '2023 · ТВ Сериал')
+    ]
+  }),
+  make({
+    id: 'kanojo-okarishimasu-3',
+    title: 'Девушка на час 3',
+    year: 2023,
+    rating: 6,
+    genres: ['Комедия', 'Романтика'],
+    orig: 'Kanojo, Okarishimasu 3rd Season',
+    studio: 'TMS Entertainment',
+    eps: '12 серий',
+    desc: [
+      'Третий сезон продолжает историю. Кадзуя и Тидзуру сталкиваются с новыми вызовами, а их чувства становятся всё более явными.',
+      'Герои продолжают искать свой путь в отношениях и в жизни.'
+    ],
+    links: ['https://animego.me/anime/devushka-na-chas-1579'],
+    allSeasons: [
+      season('kanojo-okarishimasu', 'Девушка на час', '2020 · ТВ Сериал'),
+      season('kanojo-okarishimasu-2', 'Девушка на час 2', '2022 · ТВ Сериал'),
+      season('kanojo-okarishimasu-3', 'Девушка на час 3', '2023 · ТВ Сериал')
+    ],
+    seasons: [
+      season('kanojo-okarishimasu', 'Девушка на час', '2020 · ТВ Сериал'),
+      season('kanojo-okarishimasu-2', 'Девушка на час 2', '2022 · ТВ Сериал')
     ]
   }),
   make({
@@ -741,9 +1066,34 @@ export const animeList = [
       'Случайная встреча вне школы открывает им секреты друг друга. Постепенно их отношения становятся всё теплее.'
     ],
     links: ['https://animego.me/anime/horimiya-v1-1686'],
+    allSeasons: [
+      season('horimiya', 'Хоримия', '2021 · ТВ Сериал'),
+      season('horimiya-piece', 'Хоримия: Фрагменты', '2023 · ТВ Сериал')
+    ],
     seasons: [
-      season('Хоримия', '2021 · ТВ Сериал', 'horimiya'),
-      season('Хоримия: Фрагменты', '2023 · ТВ Сериал', 'horimiya')
+      season('horimiya-piece', 'Хоримия: Фрагменты', '2023 · ТВ Сериал')
+    ]
+  }),
+  make({
+    id: 'horimiya-piece',
+    title: 'Хоримия: Фрагменты',
+    year: 2023,
+    rating: 8,
+    genres: ['Романтика', 'Комедия', 'Школа', 'Повседневность'],
+    orig: 'Horimiya: Piece',
+    studio: 'CloverWorks',
+    eps: '13 серий',
+    desc: [
+      '«Хоримия: Фрагменты» — это сборник историй, которые не вошли в основной сериал. Он показывает дополнительные моменты из жизни героев.',
+      'Зрители могут увидеть новые стороны персонажей и их взаимоотношений.'
+    ],
+    links: ['https://animego.me/anime/horimiya-v1-1686'],
+    allSeasons: [
+      season('horimiya', 'Хоримия', '2021 · ТВ Сериал'),
+      season('horimiya-piece', 'Хоримия: Фрагменты', '2023 · ТВ Сериал')
+    ],
+    seasons: [
+      season('horimiya', 'Хоримия', '2021 · ТВ Сериал')
     ]
   }),
   make({
@@ -776,9 +1126,34 @@ export const animeList = [
       'Трагедия в жизни Ай приводит Аквамарина к желанию найти виновного. Для этого он входит в индустрию развлечений.'
     ],
     links: ['https://old.yummyani.me/catalog/item/zvezdnoe-ditya'],
+    allSeasons: [
+      season('oshi-no-ko', 'Звёздное дитя', '2023 · ТВ Сериал'),
+      season('oshi-no-ko-2', 'Звёздное дитя 2', '2024 · ТВ Сериал')
+    ],
     seasons: [
-      season('Звёздное дитя', '2023 · ТВ Сериал', 'oshi-no-ko'),
-      season('Звёздное дитя 2', '2024 · ТВ Сериал', 'oshi-no-ko')
+      season('oshi-no-ko-2', 'Звёздное дитя 2', '2024 · ТВ Сериал')
+    ]
+  }),
+  make({
+    id: 'oshi-no-ko-2',
+    title: 'Звёздное дитя 2',
+    year: 2024,
+    rating: 8,
+    genres: ['Драма', 'Мистика', 'Сверхъестественное'],
+    orig: 'Oshi no Ko 2nd Season',
+    studio: 'Doga Kobo',
+    eps: '13 серий',
+    desc: [
+      'Второй сезон продолжает историю Аквамарина и Руби. Они продолжают свой путь в индустрии развлечений, сталкиваясь с новыми вызовами.',
+      'Аквамарин продолжает искать виновного в трагедии, связанной с их матерью.'
+    ],
+    links: ['https://old.yummyani.me/catalog/item/zvezdnoe-ditya'],
+    allSeasons: [
+      season('oshi-no-ko', 'Звёздное дитя', '2023 · ТВ Сериал'),
+      season('oshi-no-ko-2', 'Звёздное дитя 2', '2024 · ТВ Сериал')
+    ],
+    seasons: [
+      season('oshi-no-ko', 'Звёздное дитя', '2023 · ТВ Сериал')
     ]
   }),
   make({
@@ -967,9 +1342,34 @@ export const animeList = [
       'Макото начинает путешествие по миру, сталкивается с разными расами и постепенно понимает, что его сила огромна.'
     ],
     links: ['https://old.yummyani.me/catalog/item/lunnoe-puteshestvie-privedet-k-novomu-miru'],
+    allSeasons: [
+      season('tsukimichi', 'Лунное путешествие приведёт к новому миру', '2021 · ТВ Сериал'),
+      season('tsukimichi-2', 'Лунное путешествие приведёт к новому миру 2', '2024 · ТВ Сериал')
+    ],
     seasons: [
-      season('Лунное путешествие приведёт к новому миру', '2021 · ТВ Сериал', 'tsukimichi'),
-      season('Лунное путешествие приведёт к новому миру 2', '2024 · ТВ Сериал', 'tsukimichi')
+      season('tsukimichi-2', 'Лунное путешествие приведёт к новому миру 2', '2024 · ТВ Сериал')
+    ]
+  }),
+  make({
+    id: 'tsukimichi-2',
+    title: 'Лунное путешествие приведёт к новому миру 2',
+    year: 2024,
+    rating: 9,
+    genres: ['Фэнтези', 'Исекай', 'Комедия', 'Приключения'],
+    orig: 'Tsuki ga Michibiku Isekai Douchuu 2nd Season',
+    studio: 'J.C.Staff',
+    eps: '25 серий',
+    desc: [
+      'Второй сезон продолжает путешествие Макото. Он продолжает исследовать мир, сталкиваться с новыми расами и развивать свои способности.',
+      'Его сила продолжает расти, а враги становятся всё более опасными.'
+    ],
+    links: ['https://old.yummyani.me/catalog/item/lunnoe-puteshestvie-privedet-k-novomu-miru'],
+    allSeasons: [
+      season('tsukimichi', 'Лунное путешествие приведёт к новому миру', '2021 · ТВ Сериал'),
+      season('tsukimichi-2', 'Лунное путешествие приведёт к новому миру 2', '2024 · ТВ Сериал')
+    ],
+    seasons: [
+      season('tsukimichi', 'Лунное путешествие приведёт к новому миру', '2021 · ТВ Сериал')
     ]
   }),
   make({
@@ -986,11 +1386,62 @@ export const animeList = [
       'Наофуми покупает рабыню Раф-тарию и вместе с ней начинает путь. Он борется с предательством и пытается вернуть доброе имя.'
     ],
     links: ['https://old.yummyani.me/catalog/item/voshozhdenie-geroya-shita'],
+    allSeasons: [
+      season('shield-hero', 'Восхождение героя щита', '2019 · ТВ Сериал'),
+      season('shield-hero-2', 'Восхождение героя щита 2', '2022 · ТВ Сериал'),
+      season('shield-hero-3', 'Восхождение героя щита 3', '2023 · ТВ Сериал')
+    ],
     seasons: [
-      season('Восхождение героя щита', '2019 · ТВ Сериал', 'shield-hero'),
-      season('Восхождение героя щита 2', '2022 · ТВ Сериал', 'shield-hero'),
-      season('Восхождение героя щита 3', '2023 · ТВ Сериал', 'shield-hero'),
-      season('Восхождение героя щита 4', '2025 · ТВ Сериал', 'shield-hero')
+      season('shield-hero-2', 'Восхождение героя щита 2', '2022 · ТВ Сериал'),
+      season('shield-hero-3', 'Восхождение героя щита 3', '2023 · ТВ Сериал')
+    ]
+  }),
+  make({
+    id: 'shield-hero-2',
+    title: 'Восхождение героя щита 2',
+    year: 2022,
+    rating: 6,
+    genres: ['Фэнтези', 'Приключения', 'Экшен', 'Исекай'],
+    orig: 'Tate no Yuusha no Nariagari Season 2',
+    studio: 'Kinema Citrus',
+    eps: '13 серий',
+    desc: [
+      'Второй сезон продолжает историю Наофуми. Он продолжает защищать мир и бороться с новыми угрозами.',
+      'Его отношения с Раф-талией и другими спутниками становятся крепче.'
+    ],
+    links: ['https://old.yummyani.me/catalog/item/voshozhdenie-geroya-shita'],
+    allSeasons: [
+      season('shield-hero', 'Восхождение героя щита', '2019 · ТВ Сериал'),
+      season('shield-hero-2', 'Восхождение героя щита 2', '2022 · ТВ Сериал'),
+      season('shield-hero-3', 'Восхождение героя щита 3', '2023 · ТВ Сериал')
+    ],
+    seasons: [
+      season('shield-hero', 'Восхождение героя щита', '2019 · ТВ Сериал'),
+      season('shield-hero-3', 'Восхождение героя щита 3', '2023 · ТВ Сериал')
+    ]
+  }),
+  make({
+    id: 'shield-hero-3',
+    title: 'Восхождение героя щита 3',
+    year: 2023,
+    rating: 6,
+    genres: ['Фэнтези', 'Приключения', 'Экшен', 'Исекай'],
+    orig: 'Tate no Yuusha no Nariagari Season 3',
+    studio: 'Kinema Citrus',
+    eps: '12 серий',
+    desc: [
+      'Третий сезон продолжает историю Наофуми. Он сталкивается с новыми врагами и вызовами, а его сила продолжает расти.',
+      'Герой щита продолжает бороться за справедливость и защиту тех, кто ему дорог.'
+    ],
+    links: ['https://old.yummyani.me/catalog/item/voshozhdenie-geroya-shita'],
+    allSeasons: [
+      season('shield-hero', 'Восхождение героя щита', '2019 · ТВ Сериал'),
+      season('shield-hero-2', 'Восхождение героя щита 2', '2022 · ТВ Сериал'),
+      season('shield-hero-3', 'Восхождение героя щита 3', '2023 · ТВ Сериал')
+    ],
+    seasons: [
+      season('shield-hero', 'Восхождение героя щита', '2019 · ТВ Сериал'),
+      season('shield-hero-2', 'Восхождение героя щита 2', '2022 · ТВ Сериал')
     ]
   }),
   make({
@@ -1116,6 +1567,12 @@ export const animeList = [
     badge: 'Любимое',
     genres: ['Исекай', 'Фэнтези'],
     poster: '/images/posters/slime-4.jpg',
+    allSeasons: [
+      season('slime', 'О моём перерождении в слизь 4', '2026 · ТВ Сериал'),
+      season('slime-1', 'О моём перерождении в слизь', '2018 · ТВ Сериал'),
+      season('slime-s2', 'О моём перерождении в слизь 2', '2021 · ТВ Сериал'),
+      season('slime-s3', 'О моём перерождении в слизь 3', '2024 · ТВ Сериал')
+    ],
     details: {
       fullTitle: 'О моём перерождении в слизь 4',
       originalTitle:
@@ -1139,12 +1596,85 @@ export const animeList = [
         { label: 'animeonline.cc', url: 'https://animeonline.cc/' }
       ],
       seasons: [
-        { title: 'О моём перерождении в слизь 3', meta: '2024 · ТВ Сериал', poster: '/images/posters/slime-s3.jpg' },
-        { title: 'О моём перерождении в слизь 2', meta: '2021 · ТВ Сериал', poster: '/images/posters/slime-s2.jpg' },
-        { title: 'О моём перерождении в слизь', meta: '2018 · ТВ Сериал', poster: '/images/posters/slime.jpg' }
+        { id: 'slime-s3', title: 'О моём перерождении в слизь 3', meta: '2024 · ТВ Сериал', poster: '/images/posters/slime-s3.jpg' },
+        { id: 'slime-s2', title: 'О моём перерождении в слизь 2', meta: '2021 · ТВ Сериал', poster: '/images/posters/slime-s2.jpg' },
+        { id: 'slime-1', title: 'О моём перерождении в слизь', meta: '2018 · ТВ Сериал', poster: '/images/posters/slime.jpg' }
       ]
     }
-  }
+  },
+  make({
+    id: 'slime-1',
+    title: 'О моём перерождении в слизь',
+    year: 2018,
+    rating: 9,
+    genres: ['Исекай', 'Фэнтези'],
+    orig: 'Tensei shitara Slime Datta Ken',
+    studio: '8bit',
+    eps: '24 серии',
+    desc: [
+      'Сатору Миками, обычный офисный работник, после смерти перерождается в другом мире в виде слизи. Он получает уникальные способности и начинает исследовать новый мир.',
+      'Встречая различных существ, он создаёт город монстров и постепенно становится влиятельной фигурой.'
+    ],
+    links: ['https://old.yummyani.me/catalog/item/o-moem-pererozhdenii-v-sliz'],
+    allSeasons: [
+      season('slime', 'О моём перерождении в слизь 4', '2026 · ТВ Сериал'),
+      season('slime-1', 'О моём перерождении в слизь', '2018 · ТВ Сериал'),
+      season('slime-s2', 'О моём перерождении в слизь 2', '2021 · ТВ Сериал'),
+      season('slime-s3', 'О моём перерождении в слизь 3', '2024 · ТВ Сериал')
+    ],
+    seasons: [
+      season('slime-s2', 'О моём перерождении в слизь 2', '2021 · ТВ Сериал'),
+      season('slime-s3', 'О моём перерождении в слизь 3', '2024 · ТВ Сериал')
+    ]
+  }),
+  make({
+    id: 'slime-s2',
+    title: 'О моём перерождении в слизь 2',
+    year: 2021,
+    rating: 9,
+    genres: ['Исекай', 'Фэнтези'],
+    orig: 'Tensei shitara Slime Datta Ken 2nd Season',
+    studio: '8bit',
+    eps: '24 серии',
+    desc: [
+      'Второй сезон продолжает историю Римуру. Он продолжает развивать свой город и сталкивается с новыми угрозами.',
+      'Отношения с другими странами становятся всё более сложными, а Римуру предстоит принять важные решения.'
+    ],
+    links: ['https://old.yummyani.me/catalog/item/o-moem-pererozhdenii-v-sliz-2'],
+    allSeasons: [
+      season('slime-1', 'О моём перерождении в слизь', '2018 · ТВ Сериал'),
+      season('slime-s2', 'О моём перерождении в слизь 2', '2021 · ТВ Сериал'),
+      season('slime-s3', 'О моём перерождении в слизь 3', '2024 · ТВ Сериал')
+    ],
+    seasons: [
+      season('slime-1', 'О моём перерождении в слизь', '2018 · ТВ Сериал'),
+      season('slime-s3', 'О моём перерождении в слизь 3', '2024 · ТВ Сериал')
+    ]
+  }),
+  make({
+    id: 'slime-s3',
+    title: 'О моём перерождении в слизь 3',
+    year: 2024,
+    rating: 9,
+    genres: ['Исекай', 'Фэнтези'],
+    orig: 'Tensei shitara Slime Datta Ken 3rd Season',
+    studio: '8bit',
+    eps: '24 серии',
+    desc: [
+      'Третий сезон продолжает историю Римуру. Он продолжает укреплять свою нацию и сталкивается с новыми вызовами.',
+      'Древние силы пробуждаются, и Римуру предстоит защищать своих близких.'
+    ],
+    links: ['https://old.yummyani.me/catalog/item/o-moem-pererozhdenii-v-sliz-3'],
+    allSeasons: [
+      season('slime-1', 'О моём перерождении в слизь', '2018 · ТВ Сериал'),
+      season('slime-s2', 'О моём перерождении в слизь 2', '2021 · ТВ Сериал'),
+      season('slime-s3', 'О моём перерождении в слизь 3', '2024 · ТВ Сериал')
+    ],
+    seasons: [
+      season('slime-1', 'О моём перерождении в слизь', '2018 · ТВ Сериал'),
+      season('slime-s2', 'О моём перерождении в слизь 2', '2021 · ТВ Сериал')
+    ]
+  })
 ]
 
 /* ------------------------------------------------------------------ */
@@ -1156,5 +1686,5 @@ export const genresList = [...new Set(animeList.flatMap((a) => a.genres))].sort(
 )
 
 export function getAnime(id) {
-  return animeList.find((a) => a.id === id) || animeList.find((a) => a.id === 'slime-4')
+  return animeList.find((a) => a.id === id) || animeList.find((a) => a.id === 'slime')
 }

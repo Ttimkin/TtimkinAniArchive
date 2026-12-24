@@ -7,6 +7,7 @@ import BaseTag from '../components/BaseTag.vue'
 import BaseAccordion from '../components/BaseAccordion.vue'
 import LinkPickerModal from '../components/LinkPickerModal.vue'
 import { getAnime } from '../data/anime'
+import { getAnimeGroup } from '../data/animeGroups'
 import { useToast } from '../composables/useToast'
 
 const props = defineProps({ id: { type: String, required: true } })
@@ -29,8 +30,16 @@ const d = computed(() => {
     verdict: x.verdict || '',
     description: x.description || [],
     links: x.links || [],
+    allSeasons: a.allSeasons || [],
     seasons: x.seasons || []
   }
+})
+
+// Получаем полный список сезонов из общей группы франшизы.
+// Связи собираются симметрично, поэтому пропущенный в одном сезоне
+// элемент всё равно появится на страницах остальных сезонов.
+const relatedSeasons = computed(() => {
+  return getAnimeGroup(anime.value.id).filter((season) => season.id !== anime.value.id)
 })
 
 const pickerOpen = ref(false)
@@ -154,25 +163,27 @@ function onCopyFromPicker(url) {
           </BaseAccordion>
         </section>
 
-        <section v-if="d.seasons.length" class="seasons">
+        <section v-if="relatedSeasons.length" class="seasons">
           <h2>Связанные сезоны</h2>
           <ul class="seasons__list">
-            <li v-for="s in d.seasons" :key="s.title" class="season">
-              <span class="season__thumb">
-                <img
-                  v-if="!failedSeasons[s.title]"
-                  :src="s.poster"
-                  :alt="s.title"
-                  loading="lazy"
-                  @error="failedSeasons[s.title] = true"
-                />
-                <AppIcon v-else name="image" :size="20" />
-              </span>
-              <span class="season__info">
-                <span class="season__title">{{ s.title }}</span>
-                <span class="season__meta">{{ s.meta }}</span>
-              </span>
-              <AppIcon name="arrow-right" :size="18" class="season__arrow" />
+            <li v-for="s in relatedSeasons" :key="s.id" class="season">
+              <RouterLink :to="{ name: 'anime', params: { id: s.id } }" class="season__link">
+                <span class="season__thumb">
+                  <img
+                    v-if="!failedSeasons[s.id]"
+                    :src="s.poster"
+                    :alt="s.title"
+                    loading="lazy"
+                    @error="failedSeasons[s.id] = true"
+                  />
+                  <AppIcon v-else name="image" :size="20" />
+                </span>
+                <span class="season__info">
+                  <span class="season__title">{{ s.title }}</span>
+                  <span class="season__meta">{{ s.meta }}</span>
+                </span>
+                <AppIcon name="arrow-right" :size="18" class="season__arrow" />
+              </RouterLink>
             </li>
           </ul>
         </section>
@@ -324,7 +335,6 @@ function onCopyFromPicker(url) {
   height: 100%;
   object-fit: cover;
 }
-/* Виньетка + внутренняя тень */
 .detail__gif::after {
   content: '';
   position: absolute;
@@ -439,6 +449,12 @@ h1 {
 .season:hover {
   border-color: var(--color-accent-bright);
   background: var(--color-tint-bg-soft);
+}
+.season__link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
 }
 .season__thumb {
   flex-shrink: 0;
