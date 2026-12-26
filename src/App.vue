@@ -7,10 +7,16 @@ import BaseToast from './components/BaseToast.vue'
 
 <template>
   <div class="app">
-    <AppHeader/>
+    <AppHeader />
+
     <main class="app__main">
-      <RouterView/>
+      <RouterView v-slot="{ Component }">
+        <KeepAlive>
+          <component :is="Component" />
+        </KeepAlive>
+      </RouterView>
     </main>
+
     <AppFooter/>
     <BaseToast/>
   </div>
@@ -22,6 +28,7 @@ import BaseToast from './components/BaseToast.vue'
   display: flex;
   flex-direction: column;
 }
+
 .app__main {
   flex: 1;
   padding-top: var(--space-6);

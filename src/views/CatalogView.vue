@@ -14,7 +14,6 @@ import { getCatalogAnimeList } from '../data/animeGroups'
 const route = useRoute()
 const router = useRouter()
 
-// Получаем каталог, в котором каждая франшиза представлена один раз.
 const catalogAnimeList = getCatalogAnimeList()
 
 const view = ref('grid')

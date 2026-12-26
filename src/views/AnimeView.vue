@@ -35,9 +35,6 @@ const d = computed(() => {
   }
 })
 
-// Получаем полный список сезонов из общей группы франшизы.
-// Связи собираются симметрично, поэтому пропущенный в одном сезоне
-// элемент всё равно появится на страницах остальных сезонов.
 const relatedSeasons = computed(() => {
   return getAnimeGroup(anime.value.id).filter((season) => season.id !== anime.value.id)
 })
